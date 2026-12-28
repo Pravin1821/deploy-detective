@@ -13,7 +13,7 @@ public class InvestigationController {
     }
 
     @PostMapping
-    public InvestigationService.Result create(
+    public InvestigationService.Analysis create(
             @RequestBody InvestigationService.ErrorReport report) {
         return service.investigate(report);
     }
