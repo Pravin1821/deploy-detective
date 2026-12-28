@@ -7,7 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class DeployDetectiveApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(DeployDetectiveApplication.class, args);
+
+        SpringApplication.run(DeployDetectiveApplication.class, args);
 	}
 
 }
