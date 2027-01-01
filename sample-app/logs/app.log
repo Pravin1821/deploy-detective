@@ -1,0 +1,11 @@
+2027-01-01T15:59:37.932+05:30  INFO 13172 --- [sample-app] [main] com.sk.sample_app.SampleAppApplication   : Starting SampleAppApplication using Java 25.0.1 with PID 13172 (D:\Projects\deploy-detective\sample-app\target\classes started by PRAVIN S in D:\Projects\deploy-detective\sample-app)
+2027-01-01T15:59:37.938+05:30  INFO 13172 --- [sample-app] [main] com.sk.sample_app.SampleAppApplication   : No active profile set, falling back to 1 default profile: "default"
+2027-01-01T15:59:39.260+05:30  INFO 13172 --- [sample-app] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2027-01-01T15:59:39.285+05:30  INFO 13172 --- [sample-app] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2027-01-01T15:59:39.286+05:30  INFO 13172 --- [sample-app] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.30]
+2027-01-01T15:59:39.383+05:30  INFO 13172 --- [sample-app] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1348 ms
+2027-01-01T15:59:39.946+05:30  INFO 13172 --- [sample-app] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2027-01-01T15:59:39.956+05:30  INFO 13172 --- [sample-app] [main] com.sk.sample_app.SampleAppApplication   : Started SampleAppApplication in 2.784 seconds (process running for 3.402)
+2027-01-01T16:00:38.850+05:30  INFO 13172 --- [sample-app] [http-nio-8081-exec-3] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2027-01-01T16:00:38.852+05:30  INFO 13172 --- [sample-app] [http-nio-8081-exec-3] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2027-01-01T16:00:38.855+05:30  INFO 13172 --- [sample-app] [http-nio-8081-exec-3] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
