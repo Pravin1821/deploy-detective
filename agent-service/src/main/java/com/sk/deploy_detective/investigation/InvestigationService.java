@@ -61,16 +61,19 @@ public class InvestigationService {
                                                 .map(Document::getText)
                                                 .collect(Collectors.joining("\n"));
 
-                String evidence = chatClient.prompt()
-                                .user("""
-                                                Investigate this error: %s
-                                                First call searchLogs with the keyword Exception.
-                                                Then call getRecentChanges.
-                                                Quote the failing log line and the code change that caused it.
-                                                """.formatted(error))
-                                .tools(mcpTools)
-                                .call()
-                                .content();
+                String evidence = "none: no logs or code are connected for this service";
+                if (report.service().equals("payment-api")) {
+                        evidence = chatClient.prompt()
+                                        .user("""
+                                                        Investigate this error: %s
+                                                        First call searchLogs with the keyword Exception.
+                                                        Then call getRecentChanges.
+                                                        Quote the failing log line and the code change that caused it.
+                                                        """.formatted(error))
+                                        .tools(mcpTools)
+                                        .call()
+                                        .content();
+                }
 
                 Analysis analysis = chatClient.prompt()
                                 .user("Error: " + error
