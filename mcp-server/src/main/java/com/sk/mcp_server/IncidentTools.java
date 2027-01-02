@@ -22,10 +22,10 @@ public class IncidentTools {
     public String searchLogs(
             @McpToolParam(description = "e.g. Exception") String keyword) throws IOException {
         List<String> lines = Files.readAllLines(repo.resolve("sample-app/logs/app.log"));
-        for (int i = lines.size() - 1; i >= 0; i--) {   // newest first
+        for (int i = lines.size() - 1; i >= 0; i--) { // newest first
             if (lines.get(i).contains(keyword)) {
                 return String.join("\n",
-                    lines.subList(i, Math.min(i + 8, lines.size())));
+                        lines.subList(i, Math.min(i + 8, lines.size())));
             }
         }
         return "No matching log lines";
@@ -35,10 +35,11 @@ public class IncidentTools {
     public String getRecentChanges() throws IOException {
         Process p = new ProcessBuilder(
                 "git", "log", "-p", "-n", "2", "--", "sample-app/src/main")
-            .directory(repo.toFile())
-            .redirectErrorStream(true)
-            .start();
+                .directory(repo.toFile())
+                .redirectErrorStream(true)
+                .start();
         String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
-        return out.substring(0, Math.min(out.length(), 3000));
+        String safe = Guard.clean(out);
+        return safe.substring(0, Math.min(safe.length(), 3000));
     }
 }

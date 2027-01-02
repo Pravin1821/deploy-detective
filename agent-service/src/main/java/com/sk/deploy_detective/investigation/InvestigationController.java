@@ -17,7 +17,10 @@ public class InvestigationController {
     @PostMapping
     public ReviewService.Review create(
             @RequestBody InvestigationService.ErrorReport report) {
-        return reviews.create(service.investigate(report));
+        String message = report.message().replaceAll(
+                "(?i)(password|secret|token|api[_-]?key)(\\s*[=:]\\s*)\\S+", "$1$2****");
+        var safe = new InvestigationService.ErrorReport(report.service(), message);
+        return reviews.create(service.investigate(safe));
     }
 
     @GetMapping("/{id}")
